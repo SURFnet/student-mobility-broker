@@ -35,6 +35,7 @@
     const STEPS = {
         approve: "approve",
         enroll: "enroll",
+        almost: "almost",
         finished: "finished"
     }
 
@@ -109,6 +110,14 @@
                 .catch(e => {
                     invariantState({code: 500, message: e.message}, finished);
                 });
+        } else if (step === STEPS.almost) {
+            // Manual enrolment: the custom agreement PDF has already been downloaded by the
+            // student, and approval happens out-of-band (paper/manual), so there's no automated
+            // registration call to poll here - just show the "pending approval" result directly.
+            document.title = I18n.t("pages.almostThere");
+            title = subTitle = I18n.t("offering.notDoneYet");
+            result = {redirect: $config.catalogUrl};
+            finished = true;
         }
     });
 
@@ -592,14 +601,6 @@
                 div.redirect {
                     display: flex;
                     flex-direction: column;
-
-                    p {
-                        font-weight: 500;
-                    }
-
-                    span {
-                        margin-bottom: 25px;
-                    }
                 }
             }
 
@@ -819,11 +820,11 @@
                                         {@html questions}
                                     </div>
                                     <div class="redirect">
-                                        <p>{I18n.t("offering.questions")}</p>
-                                        <span>{I18n.t("offering.questionsDetail")}</span>
-                                        <span>{I18n.t("offering.questionsWhere", {abbreviation: $offering.guestInstitution.abbreviation})}</span>
-                                        <Button onClick={() => window.open(result.redirect, "_blank")}
-                                                label={I18n.t("offering.goToLMS")}/>
+                                        <ul class="personals">
+                                            {#each I18n.t("offering.readyToDos") as todo}
+                                                <li>{todo}</li>
+                                            {/each}
+                                        </ul>
                                     </div>
                                 </div>
                             {:else if registrationSuccessful(result, finished)}
