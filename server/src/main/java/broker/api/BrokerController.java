@@ -6,6 +6,7 @@ import broker.domain.CourseAuthentication;
 import broker.domain.EnrollmentRequest;
 import broker.domain.Institution;
 import broker.exception.RemoteException;
+import broker.mail.FormMailBox;
 import broker.queue.QueueService;
 import broker.registry.InstitutionRegistry;
 import jakarta.servlet.http.HttpServletRequest;
@@ -25,9 +26,11 @@ import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.HttpStatusCodeException;
 import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.client.RestTemplate;
+import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.View;
 import org.springframework.web.servlet.view.RedirectView;
 
+import java.io.IOException;
 import java.io.UnsupportedEncodingException;
 import java.net.URI;
 import java.net.URLEncoder;
@@ -66,6 +69,7 @@ public class BrokerController {
     private final String eduHubUser;
     private final String eduHubPassword;
     private final String brokerInstance;
+    private final FormMailBox formMailBox;
 
     private final ParameterizedTypeReference<Map<String, Object>> mapRef = new ParameterizedTypeReference<Map<String, Object>>() {
     };
@@ -95,8 +99,10 @@ public class BrokerController {
                             @Value("${config.broker_instance}") BrokerInstance brokerInstance,
                             @Value("${config.support_link}") String supportLink,
                             InstitutionRegistry institutionRegistry,
-                            QueueService queueService) {
+                            QueueService queueService,
+                            FormMailBox formMailBox) {
         this.clientUrl = clientUrl;
+        this.formMailBox = formMailBox;
         this.tokenEndpoint = tokenEndpoint;
         this.clientId = clientId;
         this.secret = secret;
@@ -363,10 +369,7 @@ public class BrokerController {
 
     /*
      * Counterpart to /api/broker for catalogs that already know the module/offering data up front.
-     * Behaves the same way as /api/broker (session-based, defers student authentication to the
-     * approve screen) but additionally fetches the offering eagerly and pre-builds the custom
-     * agreement fields, stashing them in the session so /api/offering can hand them to the client
-     * without the client having to re-derive them itself.
+     * Behaves the same way as /api/broker.
      */
     @PostMapping(value = "/api/broker/manual-enrolment", consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE)
     public View komFormEnrollment(HttpServletRequest request, @ModelAttribute BrokerRequest brokerRequest) {
@@ -418,6 +421,21 @@ public class BrokerController {
                     Charset.defaultCharset());
         }
         return new RedirectView(clientUrl + queryParams);
+    }
+
+    /*
+     * Called by generiek once it has generated the leerovereenkomst PDF, so it gets mailed to the
+     * student through this deployment's real SMTP relay instead of generiek's own (dev-only) one.
+     */
+    @PostMapping(value = "/api/broker/custom-agreement-mail", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<Void> customAgreementMail(@RequestParam("pdf") MultipartFile pdf,
+                                                     @RequestParam("to") String to,
+                                                     @RequestParam("referentienummer") String referentienummer,
+                                                     @RequestParam(value = "studentNaam", required = false) String studentNaam,
+                                                     @RequestParam(value = "moduleNaam", required = false) String moduleNaam) throws IOException {
+        LOG.debug("Received request to mail the custom agreement for referentienummer " + referentienummer);
+        formMailBox.sendCustomAgreementMail(to, referentienummer, studentNaam, moduleNaam, pdf.getBytes());
+        return ResponseEntity.ok().build();
     }
 
     /*
