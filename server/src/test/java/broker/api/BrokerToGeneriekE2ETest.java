@@ -193,6 +193,7 @@ public class BrokerToGeneriekE2ETest extends AbstractIntegrationTest {
             String text = new PDFTextStripper().getText(document);
             assertTrue(text.contains("Quantum Computing Advanced"));
             assertTrue(text.contains("QCF-2026"));
+            assertTrue(text.contains("osiris.tue.nl"));
             assertTrue(text.contains("Creative Business"));
             assertTrue(text.contains("full-time"));
             assertTrue(text.contains("Completed first-year mathematics"));

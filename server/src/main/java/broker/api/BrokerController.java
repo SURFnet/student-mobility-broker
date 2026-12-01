@@ -461,6 +461,7 @@ public class BrokerController {
         Map<String, Object> fields = new HashMap<>();
         putIfHasText(fields, "moduleNaam", extractOfferingName(nameSource));
         putIfHasText(fields, "moduleCode", (String) offering.get("abbreviation"));
+        putIfHasText(fields, "moduleLink", (String) offering.get("link"));
         putIfHasText(fields, "onderwijsperiodeStart", toIsoDate(startDate));
         putIfHasText(fields, "onderwijsperiodeEind", toIsoDate(endDate));
         putIfHasText(fields, "thuisinstellingNaam", homeInstitution.getName());

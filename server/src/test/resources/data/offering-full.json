@@ -2,6 +2,7 @@
   "offeringId": "223e4567-e89b-12d3-a456-134564174111",
   "offeringType": "course",
   "abbreviation": "QCF-2026",
+  "link": "https://osiris.tue.nl/osiris_student_tueprd/OnderwijsCatalogusZoekCursus.do#submitForm?cursuscode=QCF-2026",
   "academicSession": {
     "academicSessionId": "223e4567-e89b-12d3-a456-426614174111",
     "name": "Fall semester 2026",
