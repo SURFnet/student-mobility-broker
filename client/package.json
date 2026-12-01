@@ -21,7 +21,7 @@
     "regenerator-runtime": "^0.14.1",
     "sass": "^1.81.1",
     "serialize-javascript": "^6.0.2",
-    "serve": "^14.2.4",
+    "serve": "^14.2.8",
     "style-loader": "^4.0.0",
     "svelte": "5.4.0",
     "svelte-loader": "3.2.4",
