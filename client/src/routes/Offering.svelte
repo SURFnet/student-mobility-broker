@@ -35,6 +35,7 @@
     const STEPS = {
         approve: "approve",
         enroll: "enroll",
+        almost: "almost",
         finished: "finished"
     }
 
@@ -109,6 +110,14 @@
                 .catch(e => {
                     invariantState({code: 500, message: e.message}, finished);
                 });
+        } else if (step === STEPS.almost) {
+            // Manual enrolment: the custom agreement PDF has already been downloaded by the
+            // student, and approval happens out-of-band (paper/manual), so there's no automated
+            // registration call to poll here - just show the "pending approval" result directly.
+            document.title = I18n.t("pages.almostThere");
+            title = subTitle = I18n.t("offering.notDoneYet");
+            result = {redirect: $config.catalogUrl};
+            finished = true;
         }
     });
 
@@ -156,6 +165,45 @@
         }
     }
 
+    // Best-effort extraction of the module/institution data known at this point, so generiek can later
+    // generate the customAgreement PDF. Anything not confidently available is simply left out - the PDF
+    // renders that field blank rather than guessing.
+    const extractOfferingName = value => {
+        if (!value) {
+            return undefined;
+        }
+        if (Array.isArray(value)) {
+            try {
+                return getValue(value);
+            } catch (e) {
+                return undefined;
+            }
+        }
+        return typeof value === "string" ? value : undefined;
+    };
+
+    const toIsoDate = value => value && typeof value === "string" ? value.substring(0, 10) : undefined;
+
+    const buildCustomAgreementData = () => {
+        //Already built server-side by /api/broker/manual-enrolment and handed back via /api/offering -
+        //reuse it rather than re-deriving (and risking drift from BrokerController.buildCustomAgreementFields)
+        if ($offering.customAgreementFields) {
+            return $offering.customAgreementFields;
+        }
+        const anOffering = $offering.offering || {};
+        const typedOffering = offeringType && anOffering[offeringType];
+        const startDate = anOffering.startDate || (anOffering.academicSession && anOffering.academicSession.startDate);
+        const endDate = anOffering.endDate || (anOffering.academicSession && anOffering.academicSession.endDate);
+        return {
+            moduleNaam: extractOfferingName((typedOffering && typedOffering.name) || anOffering.name),
+            moduleCode: anOffering.abbreviation,
+            onderwijsperiodeStart: toIsoDate(startDate),
+            onderwijsperiodeEind: toIsoDate(endDate),
+            thuisinstellingNaam: $offering.homeInstitution && $offering.homeInstitution.name,
+            gastinstellingNaam: $offering.guestInstitution && $offering.guestInstitution.name
+        };
+    };
+
     const startAuthentication = () => {
         authentication(
             $offering.enrollmentRequest.personURI,
@@ -164,7 +212,8 @@
             $offering.enrollmentRequest.homeInstitution,
             $offering.enrollmentRequest.scope,
             $offering.enrollmentRequest.alliance,
-            $offering.authenticationActionUrl
+            $offering.authenticationActionUrl,
+            buildCustomAgreementData()
         );
     }
 
@@ -552,14 +601,6 @@
                 div.redirect {
                     display: flex;
                     flex-direction: column;
-
-                    p {
-                        font-weight: 500;
-                    }
-
-                    span {
-                        margin-bottom: 25px;
-                    }
                 }
             }
 
@@ -779,11 +820,11 @@
                                         {@html questions}
                                     </div>
                                     <div class="redirect">
-                                        <p>{I18n.t("offering.questions")}</p>
-                                        <span>{I18n.t("offering.questionsDetail")}</span>
-                                        <span>{I18n.t("offering.questionsWhere", {abbreviation: $offering.guestInstitution.abbreviation})}</span>
-                                        <Button onClick={() => window.open(result.redirect, "_blank")}
-                                                label={I18n.t("offering.goToLMS")}/>
+                                        <ul class="personals">
+                                            {#each I18n.t("offering.readyToDos") as todo}
+                                                <li>{todo}</li>
+                                            {/each}
+                                        </ul>
                                     </div>
                                 </div>
                             {:else if registrationSuccessful(result, finished)}
