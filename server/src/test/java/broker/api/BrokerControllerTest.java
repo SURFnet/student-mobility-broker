@@ -243,6 +243,8 @@ public class BrokerControllerTest extends AbstractIntegrationTest {
         assertNotNull(customAgreementFields);
         assertEquals("Quantum Computing Advanced", customAgreementFields.get("moduleNaam"));
         assertEquals("QCF-2026", customAgreementFields.get("moduleCode"));
+        assertEquals("https://osiris.tue.nl/osiris_student_tueprd/OnderwijsCatalogusZoekCursus.do#submitForm?cursuscode=QCF-2026",
+                customAgreementFields.get("moduleLink"));
         assertEquals("2026-09-01", customAgreementFields.get("onderwijsperiodeStart"));
         assertEquals("2027-01-31", customAgreementFields.get("onderwijsperiodeEind"));
         assertEquals("Eindhoven University of Technology", customAgreementFields.get("thuisinstellingNaam"));
