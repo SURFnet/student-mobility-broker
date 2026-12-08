@@ -78,6 +78,10 @@ config:
     gateway_url: http://localhost:8081
     user: eduhub
     password: secret
+  # Credentials intekenontvanger for authentication when posting the generated leeroverkeenkomst to broker
+  intekenontvanger:
+    user: intekenontvanger
+    password: secret
   queueit:
     url: "https://edubrokersurf.queue-it.net"
     customer_id: "edubrokersurf"
