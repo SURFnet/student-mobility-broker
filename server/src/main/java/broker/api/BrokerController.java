@@ -403,6 +403,9 @@ public class BrokerController {
         }
 
         Map<String, Object> customAgreementFields = buildCustomAgreementFields(offering, homeInstitution, guestInstitution);
+        //Explicit marker so generiek can tell this was a manual-enrolment session regardless of
+        //whether any of the fields above actually had text - see EnrollmentRequest.manualEnrolment.
+        customAgreementFields.put("manualEnrolment", "true");
 
         //Store if we need to redirect to queue-it
         brokerRequest.setUseQueueIt(guestInstitution.isUseQueueIt());
