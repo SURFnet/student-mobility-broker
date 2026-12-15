@@ -403,6 +403,7 @@ public class BrokerController {
         }
 
         Map<String, Object> customAgreementFields = buildCustomAgreementFields(offering, homeInstitution, guestInstitution);
+        customAgreementFields.put("manualEnrolment", "true");
 
         //Store if we need to redirect to queue-it
         brokerRequest.setUseQueueIt(guestInstitution.isUseQueueIt());
