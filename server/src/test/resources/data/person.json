@@ -1,10 +1,10 @@
 {
   "personId": "123e4567-e89b-12d3-a456-426614174000",
-  "givenName": "Maartje",
-  "surnamePrefix": "van",
-  "surname": "Damme",
-  "displayName": "Maartje van Damme",
-  "initials": "MCW",
+  "givenName": "Gersom",
+  "surnamePrefix": "",
+  "surname": "Veldhuizen",
+  "displayName": "Gersom Veldhuizen",
+  "initials": "KG",
   "dateOfBirth": "2003-09-30T00:00:00.000Z",
   "cityOfBirth": "Utrecht",
   "countryOfBirth": "NL",
@@ -13,7 +13,6 @@
   "affiliations": [
     "student"
   ],
-  "mail": "vandamme.mcw@universiteitvanharderwijk.nl",
   "secondaryMail": "poekie@xyz.nl",
   "telephoneNumber": "+31 123 456 789",
   "mobileNumber": "+31 612 345 678",
@@ -25,11 +24,11 @@
   "office": "string",
   "address": {
     "type": "postal",
-    "street": "Moreelsepark",
+    "street": "Homerushof",
     "streetNumber": 48,
     "additional": "On the other side of the road",
     "postalCode": "3511 EP",
-    "city": "Utrecht",
+    "city": "Almere",
     "countryCode": "NL",
     "geolocation": {
       "latitude": 52.089123,

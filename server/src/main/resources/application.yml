@@ -78,12 +78,16 @@ config:
     gateway_url: http://localhost:8081
     user: eduhub
     password: secret
+  # Credentials intekenontvanger for authentication when posting the generated leeroverkeenkomst to broker
+  intekenontvanger:
+    user: intekenontvanger
+    password: secret
   queueit:
     url: "https://edubrokersurf.queue-it.net"
     customer_id: "edubrokersurf"
     redirect_uri: "http://localhost:8091/api/queue/redirect"
   # Either euroteq or nl, determines textual changes like logo and proceed to
-  broker_instance: euroteq
+  broker_instance: nl
   support_link: "https://eduxchange.nl/all/help"
 
 service_registry:

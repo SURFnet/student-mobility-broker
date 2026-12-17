@@ -18,7 +18,8 @@ import java.nio.charset.Charset;
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
         properties = {
                 "service_registry.path=classpath:/service-registry-test.yml",
-                "config.sis_results_endpoint=http://localhost:8081/api/play-results"
+                "config.sis_results_endpoint=http://localhost:8081/api/play-results",
+                "config.broker_instance=euroteq"
         })
 public abstract class AbstractIntegrationTest {
 

@@ -18,5 +18,9 @@ public class MailConf {
         return new MailBox(mailSender, emailFrom, pollEmail, env);
     }
 
+    @Bean
+    public FormMailBox formMailBox(@Value("${email.from}") String emailFrom, JavaMailSender mailSender) {
+        return new FormMailBox(mailSender, emailFrom);
+    }
 
 }
