@@ -17,7 +17,7 @@
     "html-webpack-plugin": "^5.6.3",
     "jest": "^29.7.0",
     "mini-css-extract-plugin": "^2.9.2",
-    "postcss": "^8.4.49",
+    "postcss": "^8.5.35",
     "regenerator-runtime": "^0.14.1",
     "sass": "^1.81.1",
     "serialize-javascript": "^6.0.2",
